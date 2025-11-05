@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-body-bg: #FAFAF8;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-body-bg);
+  }
+}
