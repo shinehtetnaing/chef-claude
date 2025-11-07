@@ -11,20 +11,17 @@ const Main = () => {
     "Spinach",
   ]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+  const addIngredient = (formData: FormData) => {
     const newIngredient = formData.get("ingredient")?.toString().trim();
 
     setIngredients((prevIngredients) =>
       newIngredient ? [...prevIngredients, newIngredient] : prevIngredients,
     );
-    e.currentTarget.reset();
   };
 
   return (
     <main className="space-y-10 bg-white px-5 py-14 sm:px-10">
-      <form className="flex gap-3" onSubmit={handleSubmit}>
+      <form className="flex gap-3" action={addIngredient}>
         <input
           type="text"
           name="ingredient"
