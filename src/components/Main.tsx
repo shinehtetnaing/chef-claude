@@ -1,14 +1,41 @@
+import { useState } from "react";
+
 const Main = () => {
+  const [ingredients, setIngredients] = useState([
+    "Chicken breasts",
+    "Most of the main spices",
+    "Olive oil",
+    "Heavy cream",
+    "Chicken broth",
+    "Parmesan cheese",
+    "Spinach",
+  ]);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const newIngredient = formData.get("ingredient")?.toString().trim();
+
+    setIngredients((prevIngredients) =>
+      newIngredient ? [...prevIngredients, newIngredient] : prevIngredients,
+    );
+    e.currentTarget.reset();
+  };
+
   return (
     <main className="space-y-10 bg-white px-5 py-14 sm:px-10">
-      <form className="flex gap-3">
+      <form className="flex gap-3" onSubmit={handleSubmit}>
         <input
           type="text"
+          name="ingredient"
           placeholder="e.g. oregano"
           aria-label="Add ingredient"
           className="w-sm rounded-sm px-4 py-2 shadow outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-gray-600"
         />
-        <button className="rounded-sm bg-black px-8 py-2 text-sm text-white">
+        <button
+          className="rounded-sm bg-black px-8 py-2 text-sm text-white"
+          type="submit"
+        >
           + Add ingredient
         </button>
       </form>
@@ -16,13 +43,9 @@ const Main = () => {
       <div>
         <h2 className="mb-5 text-xl font-medium">Ingredient on hand:</h2>
         <ul className="list-inside list-disc space-y-3">
-          <li>Chicken breasts</li>
-          <li>Most of the main spices</li>
-          <li>Olive oil</li>
-          <li>Heavy cream</li>
-          <li>Chicken broth</li>
-          <li>Parmesan cheese</li>
-          <li>Spinach</li>
+          {ingredients.map((ingredient, index) => (
+            <li key={index}>{ingredient}</li>
+          ))}
         </ul>
       </div>
 
