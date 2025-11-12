@@ -1,4 +1,6 @@
 import { useState } from "react";
+import ClaudeRecipe from "./ClaudeRecipe";
+import IngredientsList from "./IngredientsList";
 
 const Main = () => {
   const [ingredients, setIngredients] = useState<string[]>([
@@ -38,18 +40,9 @@ const Main = () => {
         </button>
       </form>
 
-      {ingredients.length > 0 && (
-        <div>
-          <h2 className="mb-5 text-xl font-medium">Ingredient on hand:</h2>
-          <ul className="list-inside list-disc space-y-3">
-            {ingredients.map((ingredient, index) => (
-              <li key={index}>{ingredient}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {ingredients.length > 0 && <IngredientsList ingredients={ingredients} />}
 
-      {ingredients.length > 0 && (
+      {ingredients.length > 3 && (
         <div className="flex flex-col justify-between gap-5 rounded-lg bg-gray-200 px-8 py-5 sm:flex-row">
           <div>
             <h3 className="mb-2 text-lg font-semibold">Ready for a recipe?</h3>
@@ -64,30 +57,7 @@ const Main = () => {
         </div>
       )}
 
-      {recipeShown && (
-        <div className="space-y-10">
-          <h2 className="mb-5 text-xl font-medium">Suggested recipe:</h2>
-          <p>Some paragraph</p>
-
-          <div>
-            <h3 className="mt-5 mb-3 text-lg font-semibold">Ingredients:</h3>
-            <ul className="list-inside list-disc space-y-2">
-              <li>Ingredient 1</li>
-              <li>Ingredient 2</li>
-              <li>Ingredient 3</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mt-5 mb-3 text-lg font-semibold">Instructions:</h3>
-            <ul className="list-inside list-disc space-y-2">
-              <li>Ingredient 1</li>
-              <li>Ingredient 2</li>
-              <li>Ingredient 3</li>
-            </ul>
-          </div>
-        </div>
-      )}
+      {recipeShown && <ClaudeRecipe />}
     </main>
   );
 };
