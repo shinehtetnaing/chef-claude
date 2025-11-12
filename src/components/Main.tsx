@@ -1,18 +1,11 @@
 import { useState } from "react";
+import { getRecipe } from "../ai";
 import ClaudeRecipe from "./ClaudeRecipe";
 import IngredientsList from "./IngredientsList";
 
 const Main = () => {
-  const [ingredients, setIngredients] = useState<string[]>([
-    "Chicken breasts",
-    "Most of the main spices",
-    "Olive oil",
-    "Heavy cream",
-    "Chicken broth",
-    "Parmesan cheese",
-    "Spinach",
-  ]);
-  const [recipeShown, setRecipeShown] = useState<boolean>(false);
+  const [ingredients, setIngredients] = useState<string[]>([]);
+  const [recipe, setRecipe] = useState<string>("");
 
   const addIngredient = (formData: FormData) => {
     const newIngredient = formData.get("ingredient")?.toString().trim();
@@ -20,6 +13,11 @@ const Main = () => {
     setIngredients((prevIngredients) =>
       newIngredient ? [...prevIngredients, newIngredient] : prevIngredients,
     );
+  };
+
+  const getRecipeFromAI = async () => {
+    const recipeMarkdown = await getRecipe(ingredients);
+    setRecipe(recipeMarkdown || "Sorry, I couldn't generate a recipe.");
   };
 
   return (
@@ -50,14 +48,14 @@ const Main = () => {
           </div>
           <button
             className="rounded-lg bg-amber-600 p-3 text-white"
-            onClick={() => setRecipeShown((prev) => !prev)}
+            onClick={getRecipeFromAI}
           >
             Get a recipe
           </button>
         </div>
       )}
 
-      {recipeShown && <ClaudeRecipe />}
+      {recipe && <ClaudeRecipe recipe={recipe} />}
     </main>
   );
 };
