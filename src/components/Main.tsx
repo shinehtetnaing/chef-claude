@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getRecipe } from "../ai";
 import ClaudeRecipe from "./ClaudeRecipe";
 import IngredientsList from "./IngredientsList";
@@ -6,6 +6,13 @@ import IngredientsList from "./IngredientsList";
 const Main = () => {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [recipe, setRecipe] = useState<string>("");
+  const recipeSection = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (recipe && recipeSection.current) {
+      recipeSection.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [recipe]);
 
   const addIngredient = (formData: FormData) => {
     const newIngredient = formData.get("ingredient")?.toString().trim();
@@ -41,7 +48,10 @@ const Main = () => {
       {ingredients.length > 0 && <IngredientsList ingredients={ingredients} />}
 
       {ingredients.length > 3 && (
-        <div className="flex flex-col justify-between gap-5 rounded-lg bg-gray-200 px-8 py-5 sm:flex-row">
+        <div
+          ref={recipeSection}
+          className="flex flex-col justify-between gap-5 rounded-lg bg-gray-200 px-8 py-5 sm:flex-row"
+        >
           <div>
             <h3 className="mb-2 text-lg font-semibold">Ready for a recipe?</h3>
             <p>Generate a recipe from your list of ingredients.</p>
